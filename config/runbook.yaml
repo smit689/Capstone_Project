@@ -1,0 +1,52 @@
+version: 1
+actions:
+  rerun_github_flaky_test:
+    system: github_actions
+    risk: low
+    approval: none
+    max_attempts: 2
+    preconditions:
+      - run_is_failed
+      - attempt_below_limit
+      - changes_are_documentation_only
+      - failure_signature_is_known_flaky
+
+  rebuild_jenkins_after_flaky_test:
+    system: jenkins
+    risk: low
+    approval: none
+    max_attempts: 2
+    preconditions:
+      - build_is_failed
+      - attempt_below_limit
+      - changes_are_documentation_only
+      - failure_signature_is_known_flaky
+
+  rollback_argo_deployment:
+    system: argo_cd
+    risk: medium
+    approval: required
+    max_attempts: 1
+    preconditions:
+      - deployment_is_unhealthy
+      - target_revision_is_last_known_good
+
+  rebuild_jenkins_after_recovery:
+    system: jenkins
+    risk: low
+    approval: none
+    max_attempts: 1
+    preconditions:
+      - root_cause_incident_is_resolved
+      - upstream_dependencies_are_healthy
+      - build_failed_due_to_dependent_service
+
+  clear_airflow_task_after_recovery:
+    system: airflow
+    risk: low
+    approval: none
+    max_attempts: 1
+    preconditions:
+      - root_cause_incident_is_resolved
+      - upstream_service_is_healthy
+      - task_is_failed

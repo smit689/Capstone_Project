@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: capstone-traffic-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/smit689/Capstone_Project.git
+    targetRevision: main
+    path: deploy/traffic-api
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: capstone-demo
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

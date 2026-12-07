@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: capstone-traffic-api
+spec:
+  type: ClusterIP
+  selector:
+    app: capstone-traffic-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
