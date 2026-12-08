@@ -27,7 +27,7 @@ spec:
               containerPort: 8000
           env:
             - name: TRAFFIC_API_MODE
-              value: healthy-v2
+              value: healthy
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
